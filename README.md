@@ -2,11 +2,7 @@
 
 > **Fitness that fits your life.**
 
-Kinovo is an adaptive fitness companion for iOS. Most fitness apps ask *"how can this person work
-harder?"* Kinovo asks *"what is preventing this person from exercising today?"* — and removes that
-barrier. Poor sleep becomes a recovery day. A packed schedule becomes a five-minute session. No
-gym becomes a bodyweight plan. Sore legs become an upper-body day. The person never has to
-redesign their own workout.
+Kinovo is a fitness app that adapts to your day instead of expecting you to adapt to it. Instead of pushing you to do more, it looks at things like how you slept, how much time you have, and what equipment you've got, then adjusts the workout to match. It also works for people most fitness apps ignore, with options for seated and wheelchair users built in from the start.
 
 This repository contains the complete iOS client, a shared Swift package, a WidgetKit extension
 with Live Activities, a full Firebase backend, tests, and CI.
