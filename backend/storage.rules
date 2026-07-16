@@ -1,0 +1,21 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() { return request.auth != null; }
+    function isImageUnder(mb) {
+      return request.resource.contentType.matches('image/.*')
+             && request.resource.size < mb * 1024 * 1024;
+    }
+
+    // Private progress photos — owner only.
+    match /users/{uid}/progressPhotos/{photoId} {
+      allow read, write: if isSignedIn() && request.auth.uid == uid && isImageUnder(8);
+    }
+
+    // Community location photos — any signed-in user may add; all may read.
+    match /communityLocations/{locationId}/photos/{photoId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && isImageUnder(8);
+    }
+  }
+}

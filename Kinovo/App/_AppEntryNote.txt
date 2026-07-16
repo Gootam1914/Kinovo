@@ -1,0 +1,3 @@
+// The app entry point (@main struct KinovoApp) lives in ../KinovoApp.swift.
+// This placeholder exists only because the original template file could not be
+// removed in this environment; it intentionally declares nothing.
